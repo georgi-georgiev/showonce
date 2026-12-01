@@ -19,6 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <nav className="ml-auto flex items-center gap-5 text-sm">
               <Link href="/how-it-works" className="text-muted-foreground no-underline hover:text-foreground">How it works</Link>
               <Link href="/install" className="text-muted-foreground no-underline hover:text-foreground">Get the extension</Link>
+              <a href="https://github.com/georgi-georgiev/showonce" target="_blank" rel="noopener noreferrer" className="text-muted-foreground no-underline hover:text-foreground">GitHub</a>
             </nav>
           </div>
         </header>
