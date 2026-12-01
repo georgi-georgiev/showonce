@@ -1,0 +1,1 @@
+{ "buildCommand": "prisma generate && prisma db push --skip-generate && next build", "installCommand": "cd .. && pnpm install --frozen-lockfile=false" }

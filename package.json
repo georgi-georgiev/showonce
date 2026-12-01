@@ -1,0 +1,20 @@
+{
+  "name": "showonce",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm --filter @showonce/skill test",
+    "dev": "pnpm --filter web dev",
+    "build:ext": "pnpm --filter extension build",
+    "zip:ext": "pnpm --filter extension zip",
+    "db:push": "pnpm --filter web db:push",
+    "db:seed": "pnpm --filter web db:seed",
+    "test:web": "pnpm --filter web test:delete && pnpm --filter web test:share && pnpm --filter web test:auth && pnpm --filter web test:versions",
+    "test:e2e": "pnpm build:ext && pnpm --filter web test:e2e",
+    "test:mutations": "pnpm build:ext && pnpm --filter web test:mutations",
+    "test:safety": "pnpm build:ext && pnpm --filter web test:safety",
+    "test:all": "pnpm test && pnpm typecheck && pnpm test:web && pnpm test:e2e && pnpm test:mutations && pnpm test:safety"
+  },
+  "packageManager": "pnpm@10.12.1"
+}

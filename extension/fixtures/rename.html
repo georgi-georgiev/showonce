@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Fixture: renamed button</title>
+<h1>Search fixture</h1>
+<form id="f"><label for="q">Query</label> <input id="q" name="q" autocomplete="off">
+  <button type="submit">Find issues</button></form>
+<p id="out" role="status"></p>
+<p>Results: <a href="/works/1.html">Dune</a> (book) · <a href="/series/1.html">Dune</a> (series)</p>
+<script>document.getElementById("f").addEventListener("submit", e => { e.preventDefault(); document.getElementById("out").textContent = "submitted:" + document.getElementById("q").value; });</script>

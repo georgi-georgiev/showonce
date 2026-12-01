@@ -1,0 +1,44 @@
+{
+  "name": "web",
+  "private": true,
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "next dev -p 3001",
+    "build": "prisma generate && next build",
+    "typecheck": "prisma generate && tsc -p .",
+    "db:push": "prisma db push",
+    "db:seed": "tsx prisma/seed.mts",
+    "test:delete": "tsx --env-file=.env scripts/skills-delete.test.mts",
+    "test:share": "tsx --env-file=.env scripts/skills-share.test.mts",
+    "test:auth": "tsx --env-file=.env scripts/auth-safety.test.mts",
+    "test:versions": "tsx --env-file=.env scripts/skills-versions-runs.test.mts",
+    "test:e2e": "tsx --env-file=.env scripts/e2e-extension.test.mts",
+    "test:mutations": "tsx --env-file=.env scripts/e2e-mutations.test.mts",
+    "test:safety": "tsx --env-file=.env scripts/e2e-runner-safety.test.mts"
+  },
+  "dependencies": {
+    "@orpc/client": "^1.0.0",
+    "@orpc/server": "^1.0.0",
+    "@prisma/client": "^6.0.0",
+    "@radix-ui/react-slot": "^1.5.0",
+    "@showonce/skill": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.5",
+    "ai": "^7.0.184",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "next": "^15.0.0",
+    "postcss": "^8.5.34",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "tailwind-merge": "^3.7.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^3.24.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "prisma": "^6.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

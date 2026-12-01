@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  createdAt    DateTime @default(now())
+  skills       Skill[]
+  runs         Run[]
+  shares       ShareGrant[]
+  sessions     Session[]
+}
+
+model RateEvent {         // sliding-window counters for sign-in, registration and model calls
+  id  String   @id @default(cuid())
+  key String
+  at  DateTime @default(now())
+  @@index([key, at])
+}
+
+model Session {            // bearer token used by web app and extension
+  id        String   @id @default(cuid())
+  tokenHash String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+}
+
+model Skill {
+  id         String   @id @default(cuid())
+  ownerId    String
+  owner      User     @relation(fields: [ownerId], references: [id])
+  slug       String
+  name       String
+  createdAt  DateTime @default(now())
+  versions   SkillVersion[]
+  shares     ShareGrant[]
+  @@unique([ownerId, slug])
+}
+
+/// Immutable. Editing a skill creates a new version; runs pin to one.
+model SkillVersion {
+  id        String   @id @default(cuid())
+  skillId   String
+  skill     Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  number    Int
+  markdown  String   // SKILL.md: source of truth
+  bodyJson  Json     // validated parse of the yaml block (denormalised for queries)
+  note      String?
+  createdAt DateTime @default(now())
+  runs      Run[]
+  @@unique([skillId, number])
+}
+
+model ShareGrant {          // recipient-based sharing by email
+  id             String   @id @default(cuid())
+  skillId        String
+  skill          Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  recipientEmail String
+  recipientId    String?
+  recipient      User?    @relation(fields: [recipientId], references: [id])
+  canEdit        Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  @@unique([skillId, recipientEmail])
+}
+
+enum RunStatus {
+  running
+  succeeded
+  failed
+  stopped
+  interrupted
+  paused
+}
+enum StepStatus {
+  ok
+  failed
+  skipped
+  awaiting_confirmation
+  declined
+}
+
+model Run {
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id])
+  versionId      String
+  version        SkillVersion @relation(fields: [versionId], references: [id])
+  inputs         Json         // resolved parameter values
+  status         RunStatus    @default(running)
+  startedAt      DateTime     @default(now())
+  finishedAt     DateTime?
+  steps          RunStep[]
+}
+
+model RunStep {
+  id         String     @id @default(cuid())
+  runId      String
+  run        Run        @relation(fields: [runId], references: [id], onDelete: Cascade)
+  index      Int
+  stepId     String     // id inside the skill
+  action     String
+  status     StepStatus
+  detail     String?    // e.g. "resolved button 'Search' via role+name", "ambiguous: 3 matches"
+  checkpoint Json?      // { id, passed, observed }
+  at         DateTime   @default(now())
+  @@index([runId, index])
+}

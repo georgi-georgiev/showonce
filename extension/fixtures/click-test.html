@@ -1,0 +1,5 @@
+<!doctype html><meta charset="utf-8"><title>click-test</title>
+<h1>Trusted click fixture</h1>
+<button id="b" onclick="document.getElementById('o').textContent='isTrusted='+event.isTrusted">Target</button>
+<button onclick="document.getElementById('b').click()">Script click (untrusted)</button>
+<p id="o">no click yet</p>

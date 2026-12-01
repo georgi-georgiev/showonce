@@ -1,0 +1,7 @@
+content script runs inside the page to save clicks, finished inputs, and enter while skipping passwords and cards, stores role, visible name, and section, highlights targets, checks the page, and finds coordinates (handling native dropdowns too)
+service worker runs in the background to send real mouse and key input with chrome debugger so sites see trusted clicks (showing the debug banner), asks before risky steps, pauses at sign-in pages, stops on zero matches, two matches, or failed checks, and sends logs with secrets and query strings stripped
+backend nextjs on vercel with postgres that stores accounts, skills, versions, sharing, and run history, cleans recordings with an allowlist, and is the only place that talks to ai (falling back to fixed rules if ai is off or invalid)
+shared package keeps the extension, server, and web app aligned on what a valid skill looks like
+semantic locators uses role, visible name, and section instead of brittle selectors so runs stop safely rather than clicking the wrong element
+plain language lets you edit steps, inputs, and checks easily and verify them
+immutable versions every save creates a locked snapshot so future edits never break shared skills or change past run logs

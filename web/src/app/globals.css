@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* Cue-sheet palette. Tally red is reserved for "recording"; green/amber mean a checkpoint passed / a run is on hold. */
+:root {
+  --paper: #f2f3f0; --surface: #fbfbf9; --ink: #14171a; --slate: #5c6670; --line: #d9dcdd;
+  --tally: #e8402a; --cue: #1f8a5b; --hold: #b97a00; --danger: #b3261e;
+  --background: var(--paper); --foreground: var(--ink); --muted: #e9ebe8; --muted-foreground: var(--slate);
+  --border: var(--line); --primary: var(--ink); --primary-foreground: #f7f7f4; --destructive: var(--danger);
+}
+@theme inline {
+  --color-background: var(--background); --color-foreground: var(--foreground); --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground); --color-border: var(--border); --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground); --color-destructive: var(--destructive);
+  --color-surface: var(--surface); --color-tally: var(--tally); --color-cue: var(--cue); --color-hold: var(--hold);
+  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html { -webkit-font-smoothing: antialiased; }
+body { background: var(--background); color: var(--foreground); font-family: var(--font-plex), system-ui, sans-serif; font-size: 15px; line-height: 1.5; }
+h1, h2, h3 { font-family: var(--font-display), var(--font-plex), system-ui, sans-serif; letter-spacing: -0.01em; }
+::selection { background: color-mix(in srgb, var(--tally) 28%, transparent); }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+a { text-underline-offset: 3px; }
+
+/* The one orchestrated moment: the strip draws itself once when a page loads. */
+@keyframes strip-in { from { transform: scaleY(0.2); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+.strip-tick { transform-origin: bottom; animation: strip-in 380ms cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes tally-pulse { 50% { opacity: .35; } }
+.tally-live { animation: tally-pulse 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .strip-tick, .tally-live { animation: none; } }

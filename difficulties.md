@@ -1,0 +1,3 @@
+the page is never exactly like the recording. Open Library's search box is in a shadow root inside a modal. Wikipedia's "Talk" tab has a long tooltip, and i was using the tooltip as its name. Buttons get renamed, moved or hidden on small screens. So foreach step describes elements in layers like (role and name, section, link prefix)
+risky action can arrive as a click, typing or etc., button text can change while the question is open, shared skill can hide its risk, so the check lives in the runner, covers every action
+anything kept in memory can vanish, state lives in chrome storage session, so when the debugger is cancelled the run ends and the last action may or may not have happened

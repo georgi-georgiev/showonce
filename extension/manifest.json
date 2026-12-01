@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "ShowOnce",
+  "version": "0.8.0",
+  "description": "Show a browser task once; replay it with new inputs.",
+  "permissions": ["debugger", "activeTab", "scripting", "sidePanel", "storage", "tabs", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "action": { "default_title": "ShowOnce" },
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["content.js"], "run_at": "document_idle", "all_frames": false }
+  ]
+}
